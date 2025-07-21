@@ -32,8 +32,6 @@ sudo systemctl start fluidsynth.service
 
 # Disable On-Board Audio
 
-sudo sh -c 'echo -e "blacklist snd_bcm2835\nblacklist snd_soc_hdmi_codec" > /etc/modprobe.d/raspi-blacklist.conf'
-
-
+sudo sh -c 'echo -e "blacklist snd_bcm2835" > /etc/modprobe.d/raspi-blacklist.conf'
 
 ```
