@@ -1,3 +1,5 @@
+## Initial Device Setup
+
 ```
 # System Updates
 
@@ -42,7 +44,7 @@ sudo systemctl disable rpi-eeprom-update.service
 sudo systemctl disable bluetooth.service
 ```
 
-# Optional PIO Install
+## Optional PIO Install
 
 ```
 cd ~
