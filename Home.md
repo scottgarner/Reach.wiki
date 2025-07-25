@@ -28,8 +28,15 @@ sudo systemctl daemon-reload
 sudo systemctl enable fluidsynth.service
 sudo systemctl start fluidsynth.service
 
-# Disable On-Board Audio
+# Force USB Audio Order
+sudo tee /etc/modprobe.d/usb-audio.conf > /dev/null <<EOF
+options snd_usb_audio index=0
+options snd_soc_hdmi_codec index=-2
+EOF
 
-sudo sh -c 'echo -e "blacklist snd_bcm2835" > /etc/modprobe.d/raspi-blacklist.conf'
-
+# Set Default Audio Device
+sudo tee /etc/asound.conf > /dev/null <<EOF
+defaults.pcm.card 0
+defaults.ctl.card 0
+EOF
 ```
