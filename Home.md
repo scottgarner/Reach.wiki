@@ -20,8 +20,6 @@ systemctl --user mask fluidsynth.service
 # Check Out Project
 
 git clone git@github.com:scottgarner/Reach.git
-cd Reach/
-git checkout kidsport
 
 # Link New Service
 
