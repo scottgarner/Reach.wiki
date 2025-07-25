@@ -1,5 +1,4 @@
 ```
-
 # System Updates
 
 sudo apt-get update -y
