@@ -41,3 +41,26 @@ sudo systemctl disable ModemManager.service
 sudo systemctl disable rpi-eeprom-update.service
 sudo systemctl disable bluetooth.service
 ```
+
+# Optional PIO Install
+
+```
+cd ~
+
+# Install PIO
+curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py
+python3 get-platformio.py
+
+# Add to path.
+mkdir -p ~/.local/bin/
+ln -s ~/.platformio/penv/bin/platformio ~/.local/bin/platformio
+ln -s ~/.platformio/penv/bin/pio ~/.local/bin/pio
+ln -s ~/.platformio/penv/bin/piodebuggdb ~/.local/bin/piodebuggdb
+
+# Udev rules
+curl -fsSL https://raw.githubusercontent.com/platformio/platformio-core/develop/platformio/assets/system/99-platformio-udev.rules | sudo tee /etc/udev/rules.d/99-platformio-udev.rules
+
+# Update path
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+
+```
