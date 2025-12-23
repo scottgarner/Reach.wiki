@@ -1,7 +1,8 @@
-# Monitor MIDI Traffic
+## Monitor MIDI Traffic
 
 ```
-pi@reach:~ $ aconnect -l
+aconnect -l
+
 client 0: 'System' [type=kernel]
     0 'Timer           '
     1 'Announce        '
@@ -15,6 +16,22 @@ client 28: 'SparkFun Pro Micro' [type=kernel,card=3]
 client 128: 'FluidSynth GM' [type=user,pid=637]
     0 'FluidSynth GM   '
 	Connected From: 0:1, 14:0, 28:0
-pi@reach:~ $ aseqdump -p 28:0
 
+
+aseqdump -p 28:0
+
+```
+
+## Monitor Serial
+
+```
+pio device monitor -p /dev/ttyACM0
+```
+
+## Upload New Version
+```
+sudo systemctl stop fluidsynth
+aconnect -x
+pio run -t upload --upload-port /dev/ttyACM0
+sudo systemctl stop fluidsynth
 ```
