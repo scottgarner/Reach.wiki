@@ -15,8 +15,7 @@ sudo apt-get install -y --no-install-recommends --no-install-suggests \
 
 # Disable User-Level Fluidsynth Service
 
-systemctl --user disable fluidsynth.service
-systemctl --user mask fluidsynth.service
+sudo systemctl --global disable fluidsynth.service
 
 # Check Out Project
 
