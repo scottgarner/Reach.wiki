@@ -33,5 +33,5 @@ pio device monitor -p /dev/ttyACM0
 sudo systemctl stop fluidsynth
 aconnect -x
 pio run -t upload --upload-port /dev/ttyACM0
-sudo systemctl stop fluidsynth
+sudo systemctl start fluidsynth
 ```
