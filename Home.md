@@ -29,7 +29,9 @@ sudo systemctl enable fluidsynth.service
 sudo systemctl start fluidsynth.service
 
 # Force USB Audio Order
-sudo tee /etc/modprobe.d/usb-audio.conf > /dev/null <<EOF
+sudo tee /etc/modprobe.d/alsa-base.conf > /dev/null <<EOF
+options snd_bcm2835 index=1
+options snd_vc4_hdmi index=2,3
 options snd_usb_audio index=0
 EOF
 
