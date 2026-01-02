@@ -65,3 +65,16 @@ curl -fsSL https://raw.githubusercontent.com/platformio/platformio-core/develop/
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 
 ```
+
+## Install Tailscale
+
+```
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up
+```
+
+## Enable Overlay
+
+```
+sudo raspi-config nonint do_overlayfs 0
+```
