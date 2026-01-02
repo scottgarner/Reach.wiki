@@ -77,4 +77,6 @@ sudo tailscale up
 
 ```
 sudo raspi-config nonint do_overlayfs 0
+sudo reboot
+
 ```
