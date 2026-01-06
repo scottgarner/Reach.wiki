@@ -42,6 +42,18 @@ sudo systemctl disable udisks2.service
 sudo systemctl disable ModemManager.service
 sudo systemctl disable rpi-eeprom-update.service
 sudo systemctl disable bluetooth.service
+
+# Create USB Symlinks
+
+cat <<EOF | sudo tee /etc/udev/rules.d/99-reach.rules
+SUBSYSTEM=="tty", KERNELS=="1-1", SYMLINK+="reach-port-1-1"
+SUBSYSTEM=="tty", KERNELS=="1-2", SYMLINK+="reach-port-1-2"
+SUBSYSTEM=="tty", KERNELS=="3-1", SYMLINK+="reach-port-3-1"
+SUBSYSTEM=="tty", KERNELS=="3-2", SYMLINK+="reach-port-3-2"
+EOF
+
+sudo udevadm control --reload-rules && sudo udevadm trigger
+
 ```
 
 ## Optional PIO Install
