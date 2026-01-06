@@ -28,6 +28,11 @@ sudo systemctl daemon-reload
 sudo systemctl enable fluidsynth.service
 sudo systemctl start fluidsynth.service
 
+# Force USB Audio Order
+sudo tee /etc/modprobe.d/usb-audio.conf > /dev/null <<EOF
+options snd_usb_audio index=0
+EOF
+
 # Disable Other Services
 
 sudo systemctl disable NetworkManager-wait-online.service
