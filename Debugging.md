@@ -30,8 +30,7 @@ pio device monitor -p /dev/ttyACM0
 
 ## Upload New Version
 ```
-sudo systemctl stop fluidsynth
-aconnect -x
+screen /dev/ttyACM0
+<Type "B">
 pio run -t upload --upload-port /dev/ttyACM0
-sudo systemctl start fluidsynth
 ```
