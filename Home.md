@@ -9,6 +9,7 @@ sudo apt-get upgrade -y
 # Install Dependencies
 
 sudo apt-get install -y --no-install-recommends --no-install-suggests \
+        screen \
         git \
         vim \
        	fluidsynth
