@@ -30,7 +30,7 @@ pio device monitor -p /dev/ttyACM0
 
 ## Upload New Version
 ```
-screen /dev/ttyACM0
+screen /dev/reach-port-3-2
 <Type "B">
-pio run -t upload --upload-port /dev/ttyACM0
+pio run -t upload --upload-port /dev/reach-port-3-2
 ```
