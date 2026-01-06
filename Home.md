@@ -64,9 +64,12 @@ curl -fsSL https://raw.githubusercontent.com/platformio/platformio-core/develop/
 # Update path
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 
+cd Reach
+pio lib install
+
 ```
 
-## Install Tailscale
+## Remote Access
 
 ```
 curl -fsSL https://tailscale.com/install.sh | sh
