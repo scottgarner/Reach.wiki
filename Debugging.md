@@ -25,7 +25,7 @@ aseqdump -p 28:0
 ## Monitor Serial
 
 ```
-pio device monitor -p /dev/ttyACM0
+pio device monitor -p /dev/reach-port-3-2
 ```
 
 ## Upload New Version
