@@ -1,3 +1,40 @@
+# Create USB Symlinks
+
+cat <<EOF | sudo tee /etc/udev/rules.d/99-reach.rules
+SUBSYSTEM=="tty", KERNELS=="1-1", SYMLINK+="reach-port-1-1"
+SUBSYSTEM=="tty", KERNELS=="1-2", SYMLINK+="reach-port-1-2"
+SUBSYSTEM=="tty", KERNELS=="3-1", SYMLINK+="reach-port-3-1"
+SUBSYSTEM=="tty", KERNELS=="3-2", SYMLINK+="reach-port-3-2"
+EOF
+
+sudo udevadm control --reload-rules && sudo udevadm trigger
+
+## Platform.io Install
+
+```
+cd ~
+
+# Install PIO
+curl -fsSL -o get-platformio.py https://raw.githubusercontent.com/platformio/platformio-core-installer/master/get-platformio.py
+python3 get-platformio.py
+
+# Add to path.
+mkdir -p ~/.local/bin/
+ln -s ~/.platformio/penv/bin/platformio ~/.local/bin/platformio
+ln -s ~/.platformio/penv/bin/pio ~/.local/bin/pio
+ln -s ~/.platformio/penv/bin/piodebuggdb ~/.local/bin/piodebuggdb
+
+# Udev rules
+curl -fsSL https://raw.githubusercontent.com/platformio/platformio-core/develop/platformio/assets/system/99-platformio-udev.rules | sudo tee /etc/udev/rules.d/99-platformio-udev.rules
+
+# Update path
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+
+cd Reach
+pio lib install
+
+```
+
 ## Monitor MIDI Traffic
 
 ```
