@@ -54,6 +54,10 @@ EOF
 
 sudo udevadm control --reload-rules && sudo udevadm trigger
 
+# LED Heartbeat
+echo "dtparam=act_led_trigger=heartbeat" | sudo tee -a /boot/firmware/config.txt
+
+
 ```
 
 ## Optional PIO Install
