@@ -25,12 +25,15 @@ aseqdump -p 28:0
 ## Monitor Serial
 
 ```
-pio device monitor -p /dev/reach-port-3-2
+// The ports may vary for the three boards.
+// screen /dev/reach-port-1-1
+// screen /dev/reach-port-1-2
+// screen /dev/reach-port-3-1
+screen /dev/reach-port-3-2
 ```
 
 ## Upload New Version
 ```
-screen /dev/reach-port-3-2
-<Type "B">
-pio run -t upload --upload-port /dev/reach-port-3-2
+cd Reach
+sh install.sh
 ```
