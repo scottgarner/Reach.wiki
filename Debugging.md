@@ -71,6 +71,12 @@ aseqdump -p 28:0
 screen /dev/reach-port-3-2
 ```
 
+## Monitor Logs
+
+```
+journalctl -u fluidsynth -f
+```
+
 ## Upload New Version
 ```
 cd Reach
