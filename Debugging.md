@@ -1,6 +1,6 @@
 ## Check USB Ports
 
-Port 1-1 (TODO: physical location) is the audio port. Ports 1-2, 3-1 and 3-2 are board ports. The rules are set up in Home under "USB Ports".
+Port 1-1 is the audio port. Ports 1-2, 3-1 and 3-2 are board ports. The rules are set up in Home under "USB Ports".
 
 ```
 # Should list three boards.

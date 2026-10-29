@@ -37,6 +37,7 @@ SUBSYSTEM=="tty", KERNELS=="1-2", SYMLINK+="reach-board-1-2"
 SUBSYSTEM=="tty", KERNELS=="3-1", SYMLINK+="reach-board-3-1"
 SUBSYSTEM=="tty", KERNELS=="3-2", SYMLINK+="reach-board-3-2"
 SUBSYSTEM=="sound", KERNEL=="card*", KERNELS=="1-1", ATTR{id}="USBAudio"
+SUBSYSTEM=="sound", KERNEL=="card*", KERNELS=="1-1", ACTION=="add", RUN+="/bin/systemctl --no-block restart fluidsynth.service"
 EOF
 
 sudo udevadm control --reload-rules && sudo udevadm trigger
@@ -85,6 +86,13 @@ sudo reboot
 # Make changes
 cd ~/Reach
 git pull
+
+# If fluidsynth.service changed
+sudo systemctl daemon-reload
+sudo systemctl restart fluidsynth.service
+
+# If firmware changed
+sh install.sh
 
 # Re-enable overlay
 sudo raspi-config nonint do_overlayfs 0
