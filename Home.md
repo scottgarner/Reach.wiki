@@ -22,13 +22,6 @@ sudo systemctl --global disable fluidsynth.service
 
 git clone git@github.com:scottgarner/Reach.git
 
-# Link New Service
-
-sudo ln -s ~/Reach/FluidSynth/fluidsynth.service /etc/systemd/system/fluidsynth.service
-sudo systemctl daemon-reload
-sudo systemctl enable fluidsynth.service
-sudo systemctl start fluidsynth.service
-
 # USB Ports
 # 1-1 is the audio port. Any sound card plugged in there is named USBAudio.
 # 1-2, 3-1 and 3-2 are board ports, linked as /dev/reach-board-*.
@@ -36,8 +29,7 @@ cat <<EOF | sudo tee /etc/udev/rules.d/99-reach.rules
 SUBSYSTEM=="tty", KERNELS=="1-2", SYMLINK+="reach-board-1-2"
 SUBSYSTEM=="tty", KERNELS=="3-1", SYMLINK+="reach-board-3-1"
 SUBSYSTEM=="tty", KERNELS=="3-2", SYMLINK+="reach-board-3-2"
-SUBSYSTEM=="sound", KERNEL=="card*", KERNELS=="1-1", ATTR{id}="USBAudio"
-SUBSYSTEM=="sound", KERNEL=="card*", KERNELS=="1-1", ACTION=="add", RUN+="/bin/systemctl --no-block restart fluidsynth.service"
+SUBSYSTEM=="sound", KERNEL=="card*", KERNELS=="1-1", ATTR{id}="USBAudio", ENV{SYSTEMD_ALIAS}+="/sys/subsystem/sound/devices/USBAudio"
 EOF
 
 sudo udevadm control --reload-rules && sudo udevadm trigger
@@ -53,6 +45,13 @@ ctl.!default {
     card "USBAudio"
 }
 EOF
+
+# Link New Service
+
+sudo ln -s ~/Reach/FluidSynth/fluidsynth.service /etc/systemd/system/fluidsynth.service
+sudo systemctl daemon-reload
+sudo systemctl enable fluidsynth.service
+sudo systemctl start fluidsynth.service
 
 # Disable Other Services
 
