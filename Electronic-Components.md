@@ -1,4 +1,3 @@
-
 | Quantity | Item                                                                                                                 |
 | -------- | -------------------------------------------------------------------------------------------------------------------- |
 | 1x       | Isobar 8-Outlet Surge Protector, 12 ft. Cord with Right-Angle Plug, 3840 Joules, Remote Master Switch, Metal Housing |
@@ -17,6 +16,6 @@
 | Quantity | Item                                            |
 | -------- | ----------------------------------------------- |
 | 3x       | Arduino Pro Micro (USB-C)                       |
-| 24x      | 22M OHM 1206 Resistors                          |
+| 24x      | 16M OHM 1206 Resistors                          |
 | 6x       | 12-Pin Female Headers                           |
 | 3x       | Screw Terminal Connector 9-Pin Right Angle Male |

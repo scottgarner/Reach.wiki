@@ -1,14 +1,16 @@
-## Create USB Symlinks
+## Check USB Ports
+
+Port 1-1 (TODO: physical location) is the audio port. Ports 1-2, 3-1 and 3-2 are board ports. The rules are set up in Home under "USB Ports".
 
 ```
-cat <<EOF | sudo tee /etc/udev/rules.d/99-reach.rules
-SUBSYSTEM=="tty", KERNELS=="1-1", SYMLINK+="reach-port-1-1"
-SUBSYSTEM=="tty", KERNELS=="1-2", SYMLINK+="reach-port-1-2"
-SUBSYSTEM=="tty", KERNELS=="3-1", SYMLINK+="reach-port-3-1"
-SUBSYSTEM=="tty", KERNELS=="3-2", SYMLINK+="reach-port-3-2"
-EOF
+# Should list three boards.
+ls -l /dev/reach-board-*
 
-sudo udevadm control --reload-rules && sudo udevadm trigger
+# Should list USBAudio. If not, the audio adapter is in the wrong port.
+cat /proc/asound/cards
+
+# Should play through the speakers.
+speaker-test -c2 -t wav
 ```
 
 ## Platform.io Install
@@ -64,11 +66,10 @@ aseqdump -p 28:0
 ## Monitor Serial
 
 ```
-// The ports may vary for the three boards.
-// screen /dev/reach-port-1-1
-// screen /dev/reach-port-1-2
-// screen /dev/reach-port-3-1
-screen /dev/reach-port-3-2
+// One of the three board ports.
+// screen /dev/reach-board-1-2
+// screen /dev/reach-board-3-1
+screen /dev/reach-board-3-2
 ```
 
 ## Monitor Logs
