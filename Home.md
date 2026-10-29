@@ -29,7 +29,7 @@ cat <<EOF | sudo tee /etc/udev/rules.d/99-reach.rules
 SUBSYSTEM=="tty", KERNELS=="1-2", SYMLINK+="reach-board-1-2"
 SUBSYSTEM=="tty", KERNELS=="3-1", SYMLINK+="reach-board-3-1"
 SUBSYSTEM=="tty", KERNELS=="3-2", SYMLINK+="reach-board-3-2"
-SUBSYSTEM=="sound", KERNEL=="card*", KERNELS=="1-1", ATTR{id}="USBAudio", ENV{SYSTEMD_ALIAS}+="/sys/subsystem/sound/devices/USBAudio"
+SUBSYSTEM=="sound", KERNEL=="card*", KERNELS=="1-1", ATTR{id}="USBAudio"
 EOF
 
 sudo udevadm control --reload-rules && sudo udevadm trigger
@@ -48,10 +48,15 @@ EOF
 
 # Link New Service
 
-sudo ln -s ~/Reach/FluidSynth/fluidsynth.service /etc/systemd/system/fluidsynth.service
+sudo systemctl enable ~/Reach/FluidSynth/fluidsynth.service
 sudo systemctl daemon-reload
-sudo systemctl enable fluidsynth.service
 sudo systemctl start fluidsynth.service
+
+# Set Volume
+# Max output; adjust loudness with the amp knob. Restored at every boot.
+# Other adapters may name the control differently: amixer -c USBAudio scontrols
+amixer -c USBAudio sset Headphone 95% unmute
+sudo alsactl store
 
 # Disable Other Services
 

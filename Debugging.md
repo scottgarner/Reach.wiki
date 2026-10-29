@@ -1,6 +1,6 @@
 ## Check USB Ports
 
-Port 1-1 is the audio port. Ports 1-2, 3-1 and 3-2 are board ports. The rules are set up in Home under "USB Ports".
+Port 1-1 is the audio port. Ports 1-2, 3-1 and 3-2 are board ports. If the audio adapter is unplugged or moved, reboot. The rules are set up in Home under "USB Ports".
 
 ```
 # Should list three boards.
@@ -9,8 +9,10 @@ ls -l /dev/reach-board-*
 # Should list USBAudio. If not, the audio adapter is in the wrong port.
 cat /proc/asound/cards
 
-# Should play through the speakers.
+# Should play through the speakers. FluidSynth holds the device, so stop it first.
+sudo systemctl stop fluidsynth.service
 speaker-test -c2 -t wav
+sudo systemctl start fluidsynth.service
 ```
 
 ## Platform.io Install
